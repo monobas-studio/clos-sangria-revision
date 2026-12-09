@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clos Sangría · Propuestas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE estudio presentando a su cliente: sobrio, seguro, mucho aire
+   IDEA la hoja de presentación de Monobas: líneas finas, un rojo, nada de cajas
+   PICTURE el reproductor del previz, en su proporción real (16:9 o 9:16)
+   COLOUR blanco tibio con un degradado rosado muy leve, tinta grafito, rojo Monobas #e31b40
+   TYPE Outfit: delgada para títulos y cifras, regular para texto
+   LAYOUT laptop: pestañas A/B/C arriba, video a la izquierda y panel de comentarios a la derecha (como Frame.io); teléfono: pestañas, video, comentarios */
+:root{color-scheme:light;--bg:#faf7f6;--ink:#2a2526;--soft:#857b7d;--line:#e6dcdd;--red:#e31b40}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:40px}
+body{margin:0;color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;background:var(--bg) radial-gradient(1100px 700px at 92% -10%,#fbe4e8 0%,rgba(251,228,232,0) 70%) no-repeat;background-attachment:fixed}
+img,video{max-width:100%;display:block}
+h1,h2{font-weight:200;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:.5em 0;max-width:62ch}
+.lab{font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(5vw,16px) 0;max-width:calc(1180px + 10vw);margin:0 auto}
+.bar img{height:30px;width:auto}
+.rule{width:36px;height:1px;background:var(--ink);margin:18px 0 0}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.intro p{color:var(--soft);margin:0}
+.screen{background:#141011;border-radius:6px;overflow:hidden;aspect-ratio:16/9;width:100%}
+.stage.v .screen{aspect-ratio:9/16;width:auto;height:min(78vh,720px)}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen video{cursor:pointer}
+.rev{margin-top:12px}
+.stage.v .rev{max-width:min(78vh,720px)}
+.track{position:relative;height:34px;cursor:pointer;touch-action:none}
+.track::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line)}
+#marcas{position:absolute;inset:0;pointer-events:none}
+.mk{position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:var(--red);transform:translateX(-5px);border:2px solid var(--bg)}
+.mk.el{background:var(--ink)}
+.caja{margin:14px 0 4px;display:grid;gap:10px}
+.ftit{margin:0;font-size:15px;font-weight:500}
+.caja textarea,.caja input{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--soft);padding:8px 0;width:100%;resize:vertical;border-radius:0}
+.caja textarea:focus,.caja input:focus{outline:none;border-bottom-color:var(--red)}
+.frow{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.frow input{flex:1 1 180px;width:auto}
+.elige.peq{margin:0;min-height:44px;padding:0 22px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.copia{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px;margin-top:8px}
+.copia[hidden]{display:none}
+#copiar{color:var(--soft);font-size:14px}
+.notas{list-style:none;margin:6px 0 0;padding:0}
+.notas li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding:10px 0}
+.notas .tcb{padding:0;min-height:32px;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start}
+.notas .who{font-size:13px;color:var(--soft)}
+.notas p{margin:2px 0 0;font-size:15px;white-space:pre-wrap}
+.lleno{position:absolute;left:0;top:16px;height:2px;background:var(--ink);width:0;pointer-events:none}
+.ph{position:absolute;top:9px;width:2px;height:16px;background:var(--red);left:0;pointer-events:none;transform:translateX(-1px)}
+.ctl{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}
+.tc{font-size:15px;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.lnk.rojo{color:var(--red);margin-left:auto}
+.fmt{display:flex;gap:24px;margin-top:6px;flex-wrap:wrap}
+.lnk{font:inherit;font-size:15px;font-weight:400;background:none;border:0;padding:10px 0;min-height:44px;color:var(--soft);cursor:pointer;border-bottom:1px solid transparent}
+.lnk[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
+.lnk:focus-visible,.op:focus-visible,.elige:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.elige{margin-top:24px;font:inherit;font-size:16px;font-weight:400;color:#fff;background:var(--red);border:0;border-radius:999px;padding:0 26px;min-height:48px;cursor:pointer}
+.nota{font-size:14px;color:var(--soft)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:32px}
+.kv figure,.look figure{margin:0}
+.kv img,.look img{border-radius:4px;width:100%}
+figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+figcaption b{color:var(--ink);font-weight:500}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 64px;align-items:end}
+.split p{color:var(--soft);margin:0}
+.baja{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:32px;align-items:end}
+.baja video{width:100%;aspect-ratio:864/480;border-radius:4px;background:#141011}
+@media(max-width:600px){.baja{grid-template-columns:minmax(0,1fr)}}
+.look{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:32px}
+.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:57px;height:1px;background:var(--line)}
+.tl li{position:relative;padding-right:18px}
+.tl .n{font-size:44px;font-weight:200;line-height:1;color:var(--soft);display:block;height:46px}
+.tl .dot{display:block;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--soft);margin:6px 0 18px;position:relative}
+.tl b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+.tl span.t{font-size:15px;color:var(--soft);display:block}
+.tl .now .n,.tl .now b{color:var(--red)}
+.tl .now .dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(227,27,64,.15)}
+.tl .now .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:500}
+.dl-top{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:8px}
+.dl{margin-top:28px;border-top:1px solid var(--line)}
+.dl-g{display:grid;grid-template-columns:minmax(0,1fr);}
+.dl-h{font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:22px 0 6px}
+.dl-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 24px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.dl-r b{font-weight:500}
+.dl-r .sz{font-size:14px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl-r .lnk{color:var(--red)}
+@media(max-width:600px){.dl-r{grid-template-columns:minmax(0,1fr) auto}.dl-r .sz{grid-column:1;grid-row:2}.dl-r .lnk{grid-row:1/3;grid-column:2}}
+.sel{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 32px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.lista{display:flex;gap:4px 32px;flex-wrap:wrap}
+.op{display:flex;align-items:baseline;gap:10px;font:inherit;color:var(--soft);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0 12px;cursor:pointer}
+.op .n{font-size:34px;font-weight:200;line-height:1}
+.op b{font-weight:500;font-size:17px;color:var(--ink)}
+.op[aria-pressed=true]{border-bottom-color:var(--red)}
+.op[aria-pressed=true] .n,.op[aria-pressed=true] b{color:var(--red)}
+.op .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-left:8px;font-weight:500;display:none}
+.op.mia .tag{display:inline}
+.op .n[data-c]:not([data-c=""])::after{content:attr(data-c);font-size:12px;font-weight:500;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:super}
+.sel .fmt{margin:0}
+.desc{color:var(--soft);margin:14px 0 22px;max-width:70ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.stage.v{grid-template-columns:auto minmax(300px,1fr)}
+.panel{border-left:1px solid var(--line);padding-left:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;min-height:100%}
+.ph-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.panel .caja{margin:10px 0 0}
+.panel .notas{max-height:min(44vh,420px);overflow:auto;margin-top:14px}
+.vacio{margin:14px 0 0}
+.vacio[hidden]{display:none}
+.pie{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:auto;padding-top:20px}
+.pie .elige{margin:0}
+.notas li.on .tcb{text-decoration:underline}
+@media(max-width:900px){.panel{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+.cm{margin-top:6px}
+.cm summary{list-style:none;cursor:pointer;display:inline-block;font-size:14px;color:var(--soft);padding:6px 0;border-bottom:1px solid transparent}
+.cm summary::-webkit-details-marker{display:none}
+.cm summary:hover,.cm[open] summary{color:var(--red);border-bottom-color:var(--red)}
+.cm summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.cm-l{list-style:none;margin:6px 0 0;padding:0}
+.cm-l li{border-top:1px solid var(--line);padding:8px 0}
+.cm-l .who{font-size:13px;color:var(--soft)}
+.cm-l p{margin:2px 0 0;font-size:15px;white-space:pre-wrap}
+.cm-f{display:grid;gap:6px;margin-top:6px}
+.cm-f textarea,.cm-f input{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 0;width:100%;resize:vertical;border-radius:0}
+.cm-f textarea:focus,.cm-f input:focus{outline:none;border-bottom-color:var(--red)}
+.cm-r{display:flex;gap:16px;align-items:center}
+.cm-r input{flex:1}
+.cm-g{font:inherit;font-size:15px;font-weight:500;color:var(--red);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}
+.cm-e{margin:0;font-size:13px;color:var(--soft)}
+.cm-e:empty{display:none}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:clamp(40px,6vw,80px);font-size:14px;color:var(--soft)}
+footer img{height:22px;width:auto}
+@media(max-width:900px){.stage,.stage.v{grid-template-columns:minmax(0,1fr)}.stage.v .screen{height:min(70vh,620px);margin:0 auto}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.tl::before{display:none}}
+@media(max-width:600px){.intro,.split,.kv,.look{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);border-left:1px solid var(--line);margin-left:5px;padding-left:24px;row-gap:28px}.tl .n{font-size:32px;height:auto}.tl .dot{position:absolute;left:-30px;top:10px;margin:0}.bar img{height:24px}}
+</style>
+</head>
+<body>
+<div class="bar"><img src="media/logo.png" alt="Monobas Studio"><span class="lab">Revisión de propuestas</span></div>
+
+<header class="band">
+ <div class="wrap">
+  <div class="intro">
+   <div><span class="lab">Clos de Pirque · Sangría</span><h1>KV animado de 15 segundos</h1><div class="rule"></div></div>
+   <p>Tres maneras de mover la misma historia. Lo que ven es la maqueta 3D en colores planos: sirve de guía para que la IA genere el video final con las cajas y la fruta reales.</p>
+  </div>
+  <div class="sel">
+   <div class="lista" id="lista" role="group" aria-label="Propuestas"></div>
+   <div class="fmt" role="group" aria-label="Formato">
+    <button class="lnk" id="fH" aria-pressed="true">Horizontal 16:9</button>
+    <button class="lnk" id="fV" aria-pressed="false">Vertical 9:16</button>
+   </div>
+  </div>
+  <p class="desc" id="desc"></p>
+  <div class="stage" id="stage">
+   <div class="izq">
+    <div class="screen"><video id="vid" playsinline muted loop autoplay preload="metadata"></video></div>
+    <div class="rev">
+     <div class="track" id="track" title="Clic para ir a ese momento"><div id="marcas"></div><div class="lleno" id="lleno"></div><div class="ph" id="ph"></div></div>
+     <div class="ctl">
+      <button class="lnk" id="play" aria-label="Pausar">Pausa</button>
+      <span class="tc" id="tc">0:00 · cuadro 1</span>
+      <button class="lnk rojo" id="comAqui">Comentar en 0:00</button>
+     </div>
+    </div>
+   </div>
+   <aside class="panel" aria-label="Comentarios">
+    <div class="ph-h"><span class="lab">Comentarios</span><span class="nota" id="cuenta"></span></div>
+    <form class="caja" id="form">
+     <p class="ftit" id="formTit">Comentario en 0:00.00 · cuadro 1</p>
+     <label class="vh" for="txt">Comentario</label><textarea id="txt" rows="3" maxlength="3000" placeholder="Pausa y escribe qué ves en este momento…"></textarea>
+     <div class="frow"><label class="vh" for="nom">Su nombre</label><input id="nom" placeholder="Su nombre" autocomplete="name" maxlength="80"><button type="button" class="lnk" id="cancelar">Cancelar</button><button class="elige peq" id="guardar">Guardar</button></div>
+    </form>
+    <p class="nota" id="estadoN" aria-live="polite"></p>
+    <textarea id="copiaTxt" class="copia" rows="6" readonly hidden aria-label="Comentarios para copiar"></textarea>
+    <ol class="notas" id="notas"></ol>
+    <p class="nota vacio" id="vacio">Todavía no hay comentarios en esta versión. Elijan un momento en la barra y escriban.</p>
+    <div class="pie">
+     <button class="elige" id="elige">Elegir esta propuesta</button>
+     <button class="lnk" id="copiar">Copiar mis comentarios</button>
+    </div>
+    <p class="nota" id="aviso">Los comentarios los ven quienes revisan esta página y el equipo de Monobas.</p>
+   </aside>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <div class="split"><div><span class="lab">El cierre</span><h2>Todas terminan en el KV</h2></div>
+  <p>Las cajas se posan sobre la mesa, la fruta llega con ellas y las gotas caen desde la cámara. Los textos entran después, en postproducción.</p></div>
+  <div class="kv">
+   <figure data-pieza="kv_ref" data-nom="KV original"><img src="media/kv_ref.jpg" alt="KV original de Clos de Pirque Sangría sin textos" loading="lazy"><figcaption><b>KV original</b></figcaption></figure>
+   <figure data-pieza="kv_final" data-nom="Cierre generado"><img src="media/kv_final.jpg" alt="KV generado desde la maqueta 3D, con las dos cajas, fruta, hielo y gotas transparentes" loading="lazy"><figcaption><b>Cierre generado</b> desde la maqueta</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="split"><div><span class="lab">Acabado</span><h2>Cómo se verá cada caja</h2></div>
+  <p>Pruebas de las tomas de producto: vino claro y en movimiento, fruta natural y gotas transparentes.</p></div>
+  <div class="look">
+   <figure data-pieza="rose" data-nom="Acabado Rosé"><img src="media/rose.jpg" alt="Caja Rosé con vino rosado en espiral y fruta alrededor" loading="lazy"><figcaption><b>Rosé</b> · apertura</figcaption></figure>
+   <figure data-pieza="tinto" data-nom="Acabado Sangría"><img src="media/tinto.jpg" alt="Caja Sangría con vino tinto en olas, manzana, naranja y hielo" loading="lazy"><figcaption><b>Sangría</b> · set rojo</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="prueba">
+ <div class="wrap">
+  <div class="split"><div><span class="lab">Prueba de movimiento</span><h2>Un adelanto en baja</h2></div>
+  <p>Cinco segundos generados con IA a partir de la imagen de la caja Rosé, para ver cómo se mueven el vino y la fruta.</p></div>
+  <div class="baja">
+   <figure style="margin:0" data-pieza="prueba" data-nom="Prueba en baja"><video src="media/prueba_ia_baja.mp4" controls playsinline muted loop preload="metadata"></video><figcaption><b>Rosé</b> · 5 s · 864 × 480</figcaption></figure>
+   <p class="nota">Es una prueba en baja resolución y sin ajustar: la calidad final, la duración completa y el formato vertical llegan en el paso 03, una vez elegida la propuesta.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="proceso">
+ <div class="wrap">
+  <div class="split"><div><span class="lab">Proceso</span><h2>Cómo seguimos</h2></div>
+  <p>Estamos en el primer paso. Con su elección y sus comentarios avanzamos al video.</p></div>
+  <ol class="tl">
+   <li class="now"><span class="n">01</span><i class="dot"></i><b>Escogen</b><span class="t">Una de las tres propuestas.</span><span class="who">Ahora</span></li>
+   <li><span class="n">02</span><i class="dot"></i><b>Comentan</b><span class="t">Tiempos, encuadres y lo que quieran ajustar.</span></li>
+   <li><span class="n">03</span><i class="dot"></i><b>Video con IA</b><span class="t">Generamos el video con la maqueta como guía.</span></li>
+   <li><span class="n">04</span><i class="dot"></i><b>Animación de textos</b><span class="t">“¡A luca y listo!”, precio, “Nuevo” y Minsal.</span></li>
+   <li><span class="n">05</span><i class="dot"></i><b>Postproducción</b><span class="t">Color, ritmo y sonido.</span></li>
+   <li><span class="n">06</span><i class="dot"></i><b>Versiones</b><span class="t">Horizontal 16:9 y vertical 9:16 para entrega.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="descargas">
+ <div class="wrap">
+  <div class="split"><div><span class="lab">Material</span><h2>Descargar todo</h2></div>
+  <p>Los seis previz, la prueba en baja y las imágenes de cierre y acabado, en un solo archivo o uno por uno.</p></div>
+  <div class="dl-top"><button class="elige" id="dlTodo">Descargar todo · .zip</button><span class="nota" id="dlEstado"></span></div>
+  <div class="dl" id="dl"></div>
+  <footer><img src="media/logo.png" alt="Monobas Studio"><span>Maqueta de referencia: los colores planos son a propósito.</span></footer>
+ </div>
+</section>
+
+<script>
+{
+const P={
+ A:{t:'Tomas lentas',d:'Dos tomas por caja con cortes en el mismo sentido de giro. Los cambios de set se tapan con vino o fruta que cruza el lente.'},
+ B:{t:'La caja se llena',d:'Una toma continua por caja: el vino entra en remolino, el líquido sube y el cartón aparece de abajo hacia arriba.'},
+ C:{t:'Cámara lenta',d:'Todo casi detenido: la cámara gira alrededor de cada caja mientras el vino y la fruta flotan suspendidos.'}
+};
+const KEY='closSangria.eleccion.v2';   // v2: borra las marcas de prueba anteriores
+try{localStorage.removeItem('closSangria.eleccion')}catch(e){}
+let cur='A',fmt='H',mia=null;
+try{mia=localStorage.getItem(KEY)}catch(e){}
+const $=id=>document.getElementById(id);
+const vid=$('vid'),lista=$('lista');
+lista.innerHTML=Object.keys(P).map(k=>'<button class="op" data-k="'+k+'" aria-pressed="false"><span class="n">'+k+'</span><b>'+P[k].t+'<span class="tag">Su elección</span></b></button>').join('');
+// el video se carga entero en memoria (blob) para poder saltar a cualquier cuadro aunque el servidor no entregue por partes
+const blobs={};let pedido='';
+async function cargarVideo(u){
+ pedido=u;const t=vid.currentTime||0,seguia=!vid.paused||!vid.src;
+ if(!blobs[u])blobs[u]=fetch(u).then(r=>r.blob()).then(b=>URL.createObjectURL(b)).catch(()=>u);
+ const s=await blobs[u];if(pedido!==u)return;
+ vid.src=s;
+ vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=Math.min(t,vid.duration-0.05)}catch(e){}},{once:true});
+ if(seguia)vid.play().catch(()=>{});
+}
+// ---- comentarios propios: se guardan en la base de datos de la página; solo el dueño los lee todos ----
+const FPS=30,DUR=15,nomF={H:'horizontal',V:'vertical'};
+const LSN='closSangria.notas',LSNOM='closSangria.nombre';
+// HOJA = dirección del Apps Script de Google Sheets donde llegan los comentarios (vacía: solo se guardan en el equipo)
+const HOJA='https://script.google.com/macros/s/AKfycbzDfdkratzFi-ypQlYZlrmuERPGxTDaK6kJ1TLPxj-5r90ws6crFUD5SHfaxir7rRHd/exec';
+let owner=!!HOJA,todas=[],propias=[],tipo='nota',tForm=0;
+async function cargarHoja(){
+ if(!HOJA)return;
+ try{const r=await fetch(HOJA+'?t='+Date.now());const j=await r.json();todas=Array.isArray(j)?j:[];dibujar()}catch(er){estN('No se pudieron cargar los comentarios del equipo.')}
+}
+try{propias=JSON.parse(localStorage.getItem(LSN)||'[]')}catch(e){propias=[]}
+try{$('nom').value=localStorage.getItem(LSNOM)||''}catch(e){}
+const tcF=t=>{const fr=Math.min(Math.floor(t*FPS),DUR*FPS-1);return Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')+'.'+String(fr%FPS).padStart(2,'0')+' · cuadro '+(fr+1)};
+const corto=t=>Math.floor(t)+'.'+String(Math.floor(t*FPS)%FPS).padStart(2,'0')+' s';
+const dur=()=>isFinite(vid.duration)&&vid.duration>0?vid.duration:DUR;
+const estN=m=>{$('estadoN').textContent=m};
+function dibujar(){
+ const ids=new Set(todas.map(n=>n.id)),fuente=owner?[...todas,...propias.filter(n=>!ids.has(n.id))]:propias,vis=fuente.filter(n=>n.pf===cur+fmt).sort((a,b)=>a.t-b.t);
+ const mk=$('marcas');mk.textContent='';
+ for(const n of vis){const d=document.createElement('i');d.className='mk'+(n.tipo==='eleccion'?' el':'');d.style.left=Math.min(n.t/DUR,1)*100+'%';mk.appendChild(d)}
+ const ol=$('notas');ol.textContent='';
+ $('cuenta').textContent=vis.length?(vis.length+' en '+cur+' · '+nomF[fmt]):'';
+ $('vacio').hidden=!!vis.length;
+ $('vacio').textContent='Todavía no hay comentarios en esta versión. Elijan un momento en la barra y escriban.';
+ for(const n of vis){
+  const li=document.createElement('li');
+  const b=document.createElement('button');b.className='lnk tcb';b.textContent=corto(n.t);b.title='Ir a este momento';
+  b.onclick=()=>{vid.pause();vid.currentTime=Math.min(n.t,dur()-0.01);tick()};
+  const q=document.createElement('div');
+  const who=document.createElement('span');who.className='who';who.textContent=(n.nombre||'Sin nombre')+(n.tipo==='eleccion'?' · eligió esta propuesta':'')+' · '+new Date(n.fecha||0).toLocaleDateString('es-CL',{day:'numeric',month:'short'});
+  const p=document.createElement('p');p.textContent=n.texto;
+  q.append(who,p);li.append(b,q);ol.appendChild(li);
+ }
+ for(const o of lista.querySelectorAll('.op')){const c=fuente.filter(n=>n.prop===o.dataset.k).length;o.querySelector('.n').dataset.c=c?String(c):''}
+ dibujarPiezas(fuente);
+}
+async function enviarNota(n){
+ const id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ let enviado=false;
+ if(HOJA){try{
+  await fetch(HOJA,{method:'POST',mode:'no-cors',body:JSON.stringify({...n,id})});enviado=true;
+  todas.push({...n,id});setTimeout(cargarHoja,1500);
+ }catch(er){enviado=false}}
+ propias.push({...n,id,enviado});try{localStorage.setItem(LSN,JSON.stringify(propias))}catch(er){}
+ return enviado;
+}
+// comentarios en imágenes y en la prueba en baja: la palabra "Comentarios" bajo cada pieza despliega el campo
+const piezas=[...document.querySelectorAll('figure[data-pieza]')];
+for(const f of piezas){
+ const d=document.createElement('details');d.className='cm';
+ d.innerHTML='<summary>Comentarios<span class="cm-n"></span></summary><ol class="cm-l"></ol><form class="cm-f"><label class="vh">Comentario</label><textarea rows="2" maxlength="3000" placeholder="Qué les parece…"></textarea><div class="cm-r"><label class="vh">Su nombre</label><input maxlength="80" placeholder="Su nombre" autocomplete="name"><button class="cm-g">Guardar</button></div><p class="cm-e" aria-live="polite"></p></form>';
+ f.appendChild(d);
+ const v=f.querySelector('video'),ta=d.querySelector('textarea'),inp=d.querySelector('input'),e=d.querySelector('.cm-e');
+ d.addEventListener('toggle',()=>{if(d.open){inp.value=inp.value||$('nom').value;ta.focus()}});
+ if(v)ta.addEventListener('focus',()=>v.pause());
+ d.querySelector('form').addEventListener('submit',async ev=>{
+  ev.preventDefault();const texto=ta.value.trim(),nombre=inp.value.trim().slice(0,80);
+  if(!texto){e.textContent='Escriba el comentario antes de guardar.';ta.focus();return}
+  if(nombre){$('nom').value=nombre;try{localStorage.setItem(LSNOM,nombre)}catch(er){}}
+  const t=v?(v.currentTime||0):0;
+  e.textContent='Guardando…';
+  const ok=await enviarNota({pf:'p-'+f.dataset.pieza,prop:'pieza',formato:f.dataset.nom,t:Math.round(t*1000)/1000,video:!!v,texto:texto.slice(0,3000),nombre,tipo:'nota',fecha:Date.now()});
+  ta.value='';e.textContent=ok?'Enviado. Lo revisamos en Monobas.':'Guardado en este equipo. Use “Copiar mis comentarios” para enviárnoslos.';
+  dibujar();
+ });
+}
+function dibujarPiezas(fuente){
+ for(const f of piezas){
+  const vis=fuente.filter(n=>n.pf==='p-'+f.dataset.pieza).sort((a,b)=>(a.fecha||0)-(b.fecha||0));
+  f.querySelector('.cm-n').textContent=vis.length?' · '+vis.length:'';
+  const ol=f.querySelector('.cm-l');ol.textContent='';
+  const v=f.querySelector('video');
+  for(const n of vis){
+   const li=document.createElement('li');
+   const who=document.createElement('span');who.className='who';
+   who.textContent=(n.video?corto(n.t)+' · ':'')+(n.nombre||'Sin nombre')+' · '+new Date(n.fecha||0).toLocaleDateString('es-CL',{day:'numeric',month:'short'});
+   if(n.video&&v){who.style.cursor='pointer';who.title='Ir a este momento';who.onclick=()=>{v.pause();v.currentTime=n.t}}
+   const p=document.createElement('p');p.textContent=n.texto;li.append(who,p);ol.appendChild(li);
+  }
+ }
+}
+function abrir(t){
+ tipo=t;vid.pause();tick();tForm=vid.currentTime||0;
+ $('formTit').textContent=t==='eleccion'?'Elige '+cur+' · '+P[cur].t+'. Cuéntenos por qué y qué cambiaría.':'Comentario en '+cur+' · '+nomF[fmt]+' · '+tcF(tForm);
+ $('txt').placeholder=t==='eleccion'?'Por qué la eligen, qué ajustarían…':'Qué ven en este momento, qué cambiarían…';
+ $('txt').focus();estN('');
+}
+$('cancelar').onclick=()=>{$('txt').value='';tipo='nota';tick();estN('')};
+$('txt').addEventListener('focus',()=>{if(!vid.paused||!$('txt').value){vid.pause();tForm=vid.currentTime||0;if(tipo==='nota')$('formTit').textContent='Comentario en '+cur+' · '+nomF[fmt]+' · '+tcF(tForm)}});
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const texto=$('txt').value.trim(),nombre=$('nom').value.trim().slice(0,80);
+ if(!texto){estN('Escriba el comentario antes de guardar.');$('txt').focus();return}
+ try{localStorage.setItem(LSNOM,nombre)}catch(er){}
+ const n={pf:cur+fmt,prop:cur,formato:nomF[fmt],t:Math.round(tForm*1000)/1000,cuadro:Math.min(Math.floor(tForm*FPS),DUR*FPS-1)+1,texto:texto.slice(0,3000),nombre,tipo,fecha:Date.now()};
+ $('guardar').disabled=true;estN('Guardando…');
+ const enviado=await enviarNota(n);
+ if(tipo==='eleccion'){mia=cur;try{localStorage.setItem(KEY,mia)}catch(er){};render()}
+ $('txt').value='';tipo='nota';dibujar();tick();
+ estN(enviado?'Comentario enviado. Lo revisamos en Monobas.':'Comentario guardado en este equipo. Cuando terminen, use “Copiar comentarios” y envíenoslos por correo o WhatsApp.');
+ $('guardar').disabled=false;
+});
+cargarHoja();setInterval(cargarHoja,60000);
+function render(){
+ for(const b of lista.querySelectorAll('.op')){b.setAttribute('aria-pressed',b.dataset.k===cur);b.classList.toggle('mia',b.dataset.k===mia)}
+ $('fH').setAttribute('aria-pressed',fmt==='H');$('fV').setAttribute('aria-pressed',fmt==='V');
+ $('stage').classList.toggle('v',fmt==='V');
+ cargarVideo('media/'+cur+'_'+fmt+'.mp4');
+ $('elige').textContent='Elegir '+cur+' · '+P[cur].t;
+ $('desc').textContent=P[cur].d;
+ if(!$('txt').value)tipo='nota';dibujar();tick();
+ if(location.hash!=='#propuesta-'+cur.toLowerCase())history.replaceState(null,'','#propuesta-'+cur.toLowerCase());
+}
+lista.addEventListener('click',e=>{const b=e.target.closest('.op');if(b){cur=b.dataset.k;render()}});
+$('elige').addEventListener('click',()=>abrir('eleccion'));
+$('fH').onclick=()=>{fmt='H';render()};$('fV').onclick=()=>{fmt='V';render()};
+function tick(){
+ const t=vid.currentTime||0,p=Math.min(t/dur(),1)*100;
+ $('ph').style.left=p+'%';$('lleno').style.width=p+'%';
+ $('tc').textContent=tcF(t);
+ $('comAqui').textContent='Comentar en '+corto(t);
+ if(tipo==='nota'&&!$('txt').value&&document.activeElement!==$('txt')){tForm=t;$('formTit').textContent='Comentario en '+cur+' · '+nomF[fmt]+' · '+tcF(t)}
+ $('play').textContent=vid.paused?'Reproducir':'Pausa';$('play').setAttribute('aria-label',vid.paused?'Reproducir':'Pausar');
+}
+vid.addEventListener('timeupdate',tick);vid.addEventListener('play',tick);vid.addEventListener('pause',tick);vid.addEventListener('seeked',tick);
+(function loop(){if(!vid.paused)tick();requestAnimationFrame(loop)})();
+const toggle=()=>{vid.paused?vid.play().catch(()=>{}):vid.pause()};
+$('play').onclick=toggle;vid.addEventListener('click',toggle);
+const buscar=e=>{const r=$('track').getBoundingClientRect();const u=Math.min(Math.max((e.clientX-r.left)/r.width,0),0.9999);vid.currentTime=u*dur();tick()};
+let arrastra=false;
+$('track').addEventListener('pointerdown',e=>{arrastra=true;vid.pause();buscar(e);$('track').setPointerCapture(e.pointerId)});
+$('track').addEventListener('pointermove',e=>{if(arrastra)buscar(e)});
+$('track').addEventListener('pointerup',()=>{arrastra=false});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button'))return;if(e.key===' '){e.preventDefault();toggle()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){vid.pause();vid.currentTime=Math.min(Math.max(vid.currentTime+(e.key==='ArrowRight'?1:-1)/FPS,0),dur()-0.01);tick()}});
+$('comAqui').addEventListener('click',()=>abrir('nota'));
+$('copiar').addEventListener('click',async()=>{
+ if(!propias.length){estN('Todavía no hay comentarios que copiar.');return}
+ const nom=propias.map(n=>n.nombre).filter(Boolean).pop()||'';
+ const NL=String.fromCharCode(10);
+ const txt='Clos de Pirque Sangría · comentarios'+(nom?' de '+nom:'')+NL+NL+[...propias].sort((a,b)=>a.pf<b.pf?-1:a.pf>b.pf?1:a.t-b.t).map(n=>(n.prop==='pieza'?n.formato+(n.video?' · '+corto(n.t):''):n.prop+' · '+n.formato+' · '+tcF(n.t))+(n.tipo==='eleccion'?' · ELIGE ESTA PROPUESTA':'')+NL+n.texto).join(NL+NL);
+ try{await navigator.clipboard.writeText(txt);estN('Copiados '+propias.length+' comentarios. Péguelos en un correo o WhatsApp para enviárnoslos.')}
+ catch(er){const t=$('copiaTxt');t.hidden=false;t.value=txt;t.select();estN('Copie el texto de abajo (Ctrl+C) y envíenoslo.')}
+});
+const fromHash=()=>{const m=location.hash.match(/^#propuesta-([abc])$/);if(m)cur=m[1].toUpperCase()};
+fromHash();
+window.addEventListener('hashchange',()=>{const o=cur;fromHash();if(o!==cur)render()});
+render();
+
+// descargas
+const F=[
+ ['Previz',[['media/A_H.mp4','Clos_Sangria_A_Tomas_lentas_16x9.mp4','A · Tomas lentas · horizontal',2827996],['media/A_V.mp4','Clos_Sangria_A_Tomas_lentas_9x16.mp4','A · Tomas lentas · vertical',2660135],
+  ['media/B_H.mp4','Clos_Sangria_B_La_caja_se_llena_16x9.mp4','B · La caja se llena · horizontal',4245636],['media/B_V.mp4','Clos_Sangria_B_La_caja_se_llena_9x16.mp4','B · La caja se llena · vertical',3857714],
+  ['media/C_H.mp4','Clos_Sangria_C_Camara_lenta_16x9.mp4','C · Cámara lenta · horizontal',2958546],['media/C_V.mp4','Clos_Sangria_C_Camara_lenta_9x16.mp4','C · Cámara lenta · vertical',2859221]]],
+ ['Prueba con IA',[['media/prueba_ia_baja.mp4','Clos_Sangria_prueba_IA_Rose_baja.mp4','Rosé · 5 s en baja',3417804]]],
+ ['Imágenes',[['media/hd/KV_cierre.jpg','Clos_Sangria_KV_cierre.jpg','KV de cierre generado',576577],['media/hd/Acabado_Rose.jpg','Clos_Sangria_acabado_Rose.jpg','Acabado caja Rosé',368019],['media/hd/Acabado_Sangria.jpg','Clos_Sangria_acabado_Sangria.jpg','Acabado caja Sangría',315428]]]
+];
+const MB=n=>(n/1048576).toLocaleString('es-CL',{maximumFractionDigits:1})+' MB';
+const todos=F.flatMap(g=>g[1]);
+$('dlTodo').textContent='Descargar todo · .zip · '+MB(todos.reduce((a,f)=>a+f[3],0));
+$('dl').innerHTML=F.map(([g,fs])=>'<div class="dl-h">'+g+'</div>'+fs.map(f=>'<div class="dl-r"><b>'+f[2]+'</b><span class="sz">'+f[1].split('.').pop().toUpperCase()+' · '+MB(f[3])+'</span><button class="lnk" data-u="'+f[0]+'">Descargar</button></div>').join('')).join('');
+const est=$('dlEstado');
+const getDl=async()=>({});
+const guardar=async(d,filename,data)=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);est.textContent='Listo: '+filename};
+$('dl').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-u]');if(!b)return;
+ const f=todos.find(x=>x[0]===b.dataset.u);const d=await getDl();if(!d)return;
+ est.textContent='Preparando '+f[1]+'…';
+ try{const blob=await (await fetch(f[0])).blob();await guardar(d,f[1],blob)}catch(er){est.textContent='No se pudo leer '+f[1]+'.'}
+});
+const cargarZip=()=>window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=no;document.head.appendChild(s)});
+$('dlTodo').addEventListener('click',async()=>{
+ const d=await getDl();if(!d)return;
+ const btn=$('dlTodo');btn.disabled=true;
+ try{
+  const Z=await cargarZip();const z=new Z();let n=0;
+  for(const [g,fs] of F){const dir=z.folder(g);for(const f of fs){est.textContent='Reuniendo archivos '+(++n)+' de '+todos.length+'…';dir.file(f[1],await (await fetch(f[0])).blob(),{binary:true})}}
+  est.textContent='Armando el .zip…';
+  const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>{est.textContent='Armando el .zip… '+Math.round(m.percent)+'%'});
+  await guardar(d,'Clos_Sangria_propuestas.zip',blob);
+ }catch(er){est.textContent='No se pudo armar el .zip. Pruebe descargando uno por uno.'}
+ btn.disabled=false;
+});
+}
+</script>
+</body>
+</html>

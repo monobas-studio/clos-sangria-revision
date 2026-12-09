@@ -141,6 +141,9 @@ figcaption b{color:var(--ink);font-weight:500}
 .cm-e:empty{display:none}
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:clamp(40px,6vw,80px);font-size:14px;color:var(--soft)}
 footer img{height:22px;width:auto}
+.contacto{display:flex;gap:6px 24px;flex-wrap:wrap}
+.contacto a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:10px 0}
+.contacto a:hover{color:var(--red);border-bottom-color:var(--red)}
 @media(max-width:900px){.stage,.stage.v{grid-template-columns:minmax(0,1fr)}.stage.v .screen{height:min(70vh,620px);margin:0 auto}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.tl::before{display:none}}
 @media(max-width:600px){.intro,.split,.kv,.look{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);border-left:1px solid var(--line);margin-left:5px;padding-left:24px;row-gap:28px}.tl .n{font-size:32px;height:auto}.tl .dot{position:absolute;left:-30px;top:10px;margin:0}.bar img{height:24px}}
 </style>
@@ -245,11 +248,10 @@ footer img{height:22px;width:auto}
 
 <section class="band" id="descargas">
  <div class="wrap">
-  <div class="split"><div><span class="lab">Material</span><h2>Descargar todo</h2></div>
-  <p>Los seis previz, la prueba en baja y las imágenes de cierre y acabado, en un solo archivo o uno por uno.</p></div>
+  <div class="split"><div><span class="lab">Material</span><h2>Descargar todo</h2></div></div>
   <div class="dl-top"><button class="elige" id="dlTodo">Descargar todo · .zip</button><span class="nota" id="dlEstado"></span></div>
   <div class="dl" id="dl"></div>
-  <footer><img src="media/logo.png" alt="Monobas Studio"><span>Maqueta de referencia: los colores planos son a propósito.</span></footer>
+  <footer><img src="media/logo.png" alt="Monobas Studio"><span class="contacto"><a href="mailto:monobas@gmail.com">monobas@gmail.com</a><a href="tel:+56966089415">+56 9 6608 9415</a></span></footer>
  </div>
 </section>
 

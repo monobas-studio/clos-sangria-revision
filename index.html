@@ -294,7 +294,7 @@ const corto=t=>Math.floor(t)+'.'+String(Math.floor(t*FPS)%FPS).padStart(2,'0')+'
 const dur=()=>isFinite(vid.duration)&&vid.duration>0?vid.duration:DUR;
 const estN=m=>{$('estadoN').textContent=m};
 function dibujar(){
- const ids=new Set(todas.map(n=>n.id)),fuente=owner?[...todas,...propias.filter(n=>!ids.has(n.id))]:propias,vis=fuente.filter(n=>n.pf===cur+fmt).sort((a,b)=>a.t-b.t);
+ const ids=new Set(todas.map(n=>n.id)),fuente=owner?[...todas,...propias.filter(n=>!ids.has(n.id)&&(!n.enviado||Date.now()-(n.fecha||0)<120000))]:propias,vis=fuente.filter(n=>n.pf===cur+fmt).sort((a,b)=>a.t-b.t);
  const mk=$('marcas');mk.textContent='';
  for(const n of vis){const d=document.createElement('i');d.className='mk'+(n.tipo==='eleccion'?' el':'');d.style.left=Math.min(n.t/DUR,1)*100+'%';mk.appendChild(d)}
  const ol=$('notas');ol.textContent='';

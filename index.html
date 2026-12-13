@@ -332,7 +332,8 @@ for(const f of piezas){
  d.innerHTML='<summary>Comentarios<span class="cm-n"></span></summary><ol class="cm-l"></ol><form class="cm-f"><label class="vh">Comentario</label><textarea rows="2" maxlength="3000" placeholder="Qué les parece…"></textarea><div class="cm-r"><label class="vh">Su nombre</label><input maxlength="80" placeholder="Su nombre" autocomplete="name"><button class="cm-g">Guardar</button></div><p class="cm-e" aria-live="polite"></p></form>';
  f.appendChild(d);
  const v=f.querySelector('video'),ta=d.querySelector('textarea'),inp=d.querySelector('input'),e=d.querySelector('.cm-e');
- d.addEventListener('toggle',()=>{if(d.open){inp.value=inp.value||$('nom').value;ta.focus()}});
+ d.addEventListener('toggle',()=>{if(d.open)inp.value=inp.value||$('nom').value});
+ d.querySelector('summary').addEventListener('click',()=>{f.dataset.tocado='1';if(!d.open)setTimeout(()=>ta.focus(),0)});
  if(v)ta.addEventListener('focus',()=>v.pause());
  d.querySelector('form').addEventListener('submit',async ev=>{
   ev.preventDefault();const texto=ta.value.trim(),nombre=inp.value.trim().slice(0,80);
@@ -349,6 +350,7 @@ function dibujarPiezas(fuente){
  for(const f of piezas){
   const vis=fuente.filter(n=>n.pf==='p-'+f.dataset.pieza).sort((a,b)=>(a.fecha||0)-(b.fecha||0));
   f.querySelector('.cm-n').textContent=vis.length?' · '+vis.length:'';
+  if(vis.length&&!f.dataset.tocado)f.querySelector('details').open=true;   // con comentarios, desplegado; si la persona lo cierra, se respeta
   const ol=f.querySelector('.cm-l');ol.textContent='';
   const v=f.querySelector('video');
   for(const n of vis){

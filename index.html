@@ -284,6 +284,11 @@ const FPS=30,DUR=15,nomF={H:'horizontal',V:'vertical'};
 const LSN='closSangria.notas',LSNOM='closSangria.nombre';
 // HOJA = dirección del Apps Script de Google Sheets donde llegan los comentarios (vacía: solo se guardan en el equipo)
 const HOJA='https://script.google.com/macros/s/AKfycbzDfdkratzFi-ypQlYZlrmuERPGxTDaK6kJ1TLPxj-5r90ws6crFUD5SHfaxir7rRHd/exec';
+// vista del estudio: se activa una vez entrando con ?estudio y queda recordada en ese navegador (?cliente la quita)
+let estudio=false;
+{const q=new URLSearchParams(location.search);
+ try{if(q.has('estudio'))localStorage.setItem('closSangria.estudio','1');if(q.has('cliente'))localStorage.removeItem('closSangria.estudio');estudio=localStorage.getItem('closSangria.estudio')==='1'}catch(e){estudio=q.has('estudio')}
+ if(q.has('estudio')||q.has('cliente'))history.replaceState(null,'',location.pathname+location.hash)}   // limpia la dirección para poder compartirla
 let owner=!!HOJA,todas=[],propias=[],tipo='nota',tForm=0;
 async function cargarHoja(){
  if(!HOJA)return;
@@ -350,7 +355,7 @@ function dibujarPiezas(fuente){
  for(const f of piezas){
   const vis=fuente.filter(n=>n.pf==='p-'+f.dataset.pieza).sort((a,b)=>(a.fecha||0)-(b.fecha||0));
   f.querySelector('.cm-n').textContent=vis.length?' · '+vis.length:'';
-  if(vis.length&&!f.dataset.tocado)f.querySelector('details').open=true;   // con comentarios, desplegado; si la persona lo cierra, se respeta
+  if(estudio&&vis.length&&!f.dataset.tocado)f.querySelector('details').open=true;   // solo en la vista del estudio; si se cierra a mano, se respeta
   const ol=f.querySelector('.cm-l');ol.textContent='';
   const v=f.querySelector('video');
   for(const n of vis){

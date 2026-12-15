@@ -74,6 +74,20 @@ p{margin:.5em 0;max-width:62ch}
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:clamp(40px,6vw,80px);font-size:14px;color:var(--soft)}
 footer img{height:22px;width:auto}
 .contacto{display:flex;gap:6px 20px;flex-wrap:wrap}.contacto a,.bar a{color:var(--soft);text-decoration:none}.contacto a:hover,.bar a:hover{color:var(--red)}
+#estudio[hidden]{display:none}
+.e-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap}
+.e-g{margin-top:36px}.e-g h3{font-weight:500;font-size:19px;margin:0 0 4px}
+.e-f{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) auto;gap:10px 28px;align-items:start;border-top:1px solid var(--line);padding:16px 0}
+.e-f .cu{position:relative;display:block;width:100%;padding:0;border:0;background:#141011;border-radius:4px;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
+.e-f .cu::before{content:"Cargando cuadro…";position:absolute;inset:0;display:grid;place-items:center;font:300 14px Outfit,sans-serif;color:#b9aeb0}.e-f .cu canvas,.e-f .cu img{position:relative}
+.e-f .cu:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.e-f .cu canvas,.e-f .cu img{display:block;width:100%;height:100%;object-fit:cover}
+.e-f .who{font-size:14px;color:var(--soft)}.e-f .who b{color:var(--red);font-weight:500;font-variant-numeric:tabular-nums}
+.e-f p{margin:4px 0 0;white-space:pre-wrap}
+.e-ok{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--soft);cursor:pointer}
+.e-ok input{width:20px;height:20px;accent-color:var(--red)}
+.e-f.listo p{color:var(--soft);text-decoration:line-through}.e-f.listo .cu{opacity:.45}
+@media(max-width:700px){.e-f{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}.tira{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.intro,.split{grid-template-columns:minmax(0,1fr)}.seg{font-size:0}.dl-r{grid-template-columns:minmax(0,1fr) auto}.dl-r .nota{grid-column:1}}
 </style>
@@ -122,6 +136,13 @@ footer img{height:22px;width:auto}
  </div>
 </header>
 
+<section class="band" id="estudio" hidden>
+ <div class="wrap">
+  <div class="e-top"><div><span class="lab">Vista del estudio</span><h2>Comentarios por toma</h2></div><span class="nota" id="eCuenta" aria-live="polite"></span></div>
+  <div id="eLista"></div>
+ </div>
+</section>
+
 <section class="band">
  <div class="wrap">
   <div class="split"><div><span class="lab">Material</span><h2>Descargar el corte</h2></div>
@@ -139,6 +160,7 @@ const vid=$('vid'),FPS=30,DUR=15;
 const TOMAS=[['A1','Rosé de frente',0,2.4,'s1'],['A2','Rosé desde arriba',2.4,4.71,'s2'],['A3','Sangría de frente',4.71,7.0,'s3'],['A4','Sangría contrapicado',7.0,9.2,'s4'],['Cierre','Las cajas llegan al KV',9.2,12,'s5'],['Textos','KV y advertencia',12,15,'s6']];
 const LSN='closRev15.notas',LSNOM='closRev15.nombre';
 const HOJA='https://script.google.com/macros/s/AKfycbzDfdkratzFi-ypQlYZlrmuERPGxTDaK6kJ1TLPxj-5r90ws6crFUD5SHfaxir7rRHd/exec',PF='corte1';
+const ERRH='No se pudieron cargar los comentarios. Recargue la página.';
 let todas=[],propias=[],tipo='nota',tForm=0;
 try{propias=JSON.parse(localStorage.getItem(LSN)||'[]')}catch(e){propias=[]}
 try{$('nom').value=localStorage.getItem(LSNOM)||''}catch(e){}
@@ -150,7 +172,62 @@ const toma=t=>TOMAS.find(x=>t>=x[2]&&t<x[3])||TOMAS[TOMAS.length-1];
 $('segs').innerHTML=TOMAS.map(x=>'<span class="seg" style="left:'+(x[2]/DUR*100)+'%;width:'+((x[3]-x[2])/DUR*100)+'%">'+x[0]+'</span>').join('');
 $('tira').innerHTML=TOMAS.map((x,i)=>'<button data-i="'+i+'"><img src="media/'+x[4]+'.jpg" alt="'+x[0]+' · '+x[1]+'" loading="lazy"><b>'+x[0]+' · '+x[1]+'</b><span>'+corto(x[2])+' – '+corto(x[3])+'</span></button>').join('');
 $('tira').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;vid.currentTime=TOMAS[+b.dataset.i][2]+0.02;vid.play().catch(()=>{})});
+// vista del estudio: ?estudio la activa en este navegador, ?cliente la quita (misma marca que la página de propuestas)
+let estudio=false;
+{const q=new URLSearchParams(location.search),K='closSangria.estudio';
+ try{if(q.has('estudio'))localStorage.setItem(K,'1');if(q.has('cliente'))localStorage.removeItem(K);estudio=localStorage.getItem(K)==='1'}catch(e){estudio=q.has('estudio')}
+ if(q.has('estudio')||q.has('cliente'))history.replaceState(null,'',location.pathname+location.hash)}
+let listos={};try{listos=JSON.parse(localStorage.getItem('closRev15.listos')||'{}')}catch(e){}
+const IMGS={'p-kv_final':'kv_final','p-kv_ref':'kv_ref','p-rose':'rose','p-tinto':'tinto'};
+// un segundo video oculto entrega el cuadro exacto de cada comentario, de a uno
+const cuadros={};let cola=Promise.resolve(),aux=null;
+function cuadro(t){
+ const k=Math.floor(t*FPS+.001);
+ if(!cuadros[k]){
+  const c=document.createElement('canvas');c.width=640;c.height=360;cuadros[k]=c;
+  cola=cola.then(async()=>{
+   if(!aux){aux=document.createElement('video');aux.muted=true;aux.playsInline=true;aux.preload='auto';const b=await (await fetch(vid.getAttribute('src'))).blob();aux.src=URL.createObjectURL(b);await new Promise((ok,no)=>{aux.onloadeddata=ok;aux.onerror=no})}
+   await new Promise(ok=>{const fin=setTimeout(ok,5000);aux.onseeked=()=>{clearTimeout(fin);ok()};aux.currentTime=Math.min((k+.5)/FPS,aux.duration-.01)});
+   c.getContext('2d').drawImage(aux,0,0,640,360);
+  }).catch(()=>{});
+ }
+ return cuadros[k];
+}
+let firma='';
+function dibujarEstudio(){
+ if(!estudio)return;
+ $('estudio').hidden=false;
+ const ns=todas.filter(n=>n.pf===PF||String(n.pf).startsWith('p-'));
+ const cuenta=()=>{const l=ns.filter(n=>listos[n.id]).length;$('eCuenta').textContent=ns.length?ns.length+' comentarios · '+l+' resueltos':'Cargando comentarios…'};
+ cuenta();
+ const fi=ns.map(n=>n.id).join();if(fi===firma)return;firma=fi;
+ const L=$('eLista');L.textContent='';
+ const grupos=[...TOMAS.map(x=>[x[0]+' · '+x[1],ns.filter(n=>n.pf===PF&&toma(n.t)===x).sort((a,b)=>a.t-b.t)]),['Imágenes de la ronda anterior',ns.filter(n=>n.pf!==PF).sort((a,b)=>a.pf<b.pf?-1:a.pf>b.pf?1:a.fecha-b.fecha)]];
+ for(const [tit,items] of grupos){
+  if(!items.length)continue;
+  const g=document.createElement('div');g.className='e-g';const h3=document.createElement('h3');h3.textContent=tit;g.appendChild(h3);
+  for(const n of items){
+   const corte=n.pf===PF,r=document.createElement('div');r.className='e-f'+(listos[n.id]?' listo':'');
+   const a=document.createElement('button');a.className='cu';
+   if(corte){
+    a.title='Ver este momento en el video';a.setAttribute('aria-label','Ver '+corto(n.t)+' en el video');
+    const src=cuadro(n.t),usada=src.parentNode;
+    if(usada){const c=document.createElement('canvas');c.width=640;c.height=360;cola=cola.then(()=>c.getContext('2d').drawImage(src,0,0));a.appendChild(c)}else a.appendChild(src);
+    a.onclick=()=>{vid.pause();vid.currentTime=Math.min((Math.floor(n.t*FPS+.001)+.5)/FPS,dur()-.01);tick();document.querySelector('.screen').scrollIntoView({behavior:'smooth',block:'center'})};
+   }else if(IMGS[n.pf]){const i=document.createElement('img');i.src='../media/'+IMGS[n.pf]+'.jpg';i.alt='';a.appendChild(i);a.setAttribute('aria-label','Ver en la página de propuestas');a.onclick=()=>{location.href='../'}}
+   const d=document.createElement('div'),w=document.createElement('span');w.className='who';
+   const m=document.createElement('b');m.textContent=corte?corto(n.t)+' · cuadro '+(Math.floor(n.t*FPS+.001)+1):String(n.formato||'');
+   w.append(m,' · '+(n.nombre||'Sin nombre')+' · '+new Date(n.fecha||0).toLocaleDateString('es-CL',{day:'numeric',month:'short'}));
+   const p=document.createElement('p');p.textContent=n.texto;d.append(w,p);
+   const l=document.createElement('label');l.className='e-ok';const ch=document.createElement('input');ch.type='checkbox';ch.checked=!!listos[n.id];
+   ch.onchange=()=>{if(ch.checked)listos[n.id]=1;else delete listos[n.id];try{localStorage.setItem('closRev15.listos',JSON.stringify(listos))}catch(e){}r.classList.toggle('listo',ch.checked);cuenta()};
+   l.append(ch,'Resuelto');r.append(a,d,l);g.appendChild(r);
+  }
+  L.appendChild(g);
+ }
+}
 function dibujar(){
+ dibujarEstudio();
  const ids=new Set(todas.map(n=>n.id)),vis=[...todas,...propias.filter(n=>!ids.has(n.id))].filter(n=>n.pf===PF).sort((a,b)=>a.t-b.t);
  const mk=$('marcas');mk.textContent='';
  for(const n of vis){const d=document.createElement('i');d.className='mk'+(n.tipo==='aprobacion'?' ok':'');d.style.left=Math.min(n.t/DUR,1)*100+'%';mk.appendChild(d)}
@@ -173,7 +250,17 @@ async function enviarNota(n){
  propias.push({...n,id,enviado});try{localStorage.setItem(LSN,JSON.stringify(propias))}catch(er){}
  return enviado;
 }
-async function cargarHoja(){try{const r=await fetch(HOJA+'?t='+Date.now());const j=await r.json();todas=Array.isArray(j)?j:[];dibujar()}catch(er){estN('No se pudieron cargar los comentarios.')}}
+async function cargarHoja(){
+ for(let k=0;k<4;k++){   // la hoja de Google a veces falla o tarda: se reintenta
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),15000);
+  try{
+   const r=await fetch(HOJA+"?t="+Date.now(),{signal:c.signal});if(!r.ok)throw 0;
+   const j=await r.json();if(!Array.isArray(j))throw 0;
+   todas=j;dibujar();if($("estadoN").textContent===ERRH)estN("");return;
+  }catch(er){await new Promise(ok=>setTimeout(ok,1500*(k+1)))}finally{clearTimeout(to)}
+ }
+ estN(ERRH);if(!todas.length)$("eCuenta").textContent="No se pudieron cargar. Recargue la página.";
+}
 function abrir(t){
  tipo=t;vid.pause();tick();tForm=vid.currentTime||0;
  $('formTit').textContent=t==='aprobacion'?'Aprueban este corte. ¿Algún detalle final que quieran pedir?':'Comentario en '+toma(tForm)[0]+' · '+tcF(tForm);

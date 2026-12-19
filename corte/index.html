@@ -99,11 +99,11 @@ footer img{height:22px;width:auto}
  <div class="wrap">
   <div class="intro">
    <div><span class="lab">Clos de Pirque · Sangría · Propuesta A</span><h1>Comercial de 15 segundos</h1><div class="rule"></div></div>
-   <p>Primer corte completo de la propuesta A: dos tomas por caja y el cierre que llega al KV con sus textos. Pausen en cualquier momento y dejen su comentario.</p>
+   <p>Segundo corte: tomas nuevas con la gráfica de 500 ml, cierre nuevo y advertencia de más de 3 segundos. <b style="font-weight:500;color:var(--ink)">La música es solo referencial.</b> Pausen en cualquier momento y dejen su comentario. <a href="1/" style="color:inherit">Ver el corte anterior</a></p>
   </div>
   <div class="stage">
    <div>
-    <div class="screen"><video id="vid" src="media/clos_A_15s.mp4" poster="media/poster.jpg" playsinline muted preload="auto"></video></div>
+    <div class="screen"><video id="vid" src="media/clos_corte2_15s.mp4" poster="media/c2_poster.jpg" playsinline preload="auto"></video></div>
     <div class="rev">
      <div class="track" id="track" title="Clic para ir a ese momento"><div id="segs"></div><div id="marcas"></div><div class="lleno" id="lleno"></div><div class="ph" id="ph"></div></div>
      <div class="ctl">
@@ -147,9 +147,9 @@ footer img{height:22px;width:auto}
  <div class="wrap">
   <div class="split"><div><span class="lab">Material</span><h2>Descargar el corte</h2></div>
   <p>Versión liviana para revisar en cualquier equipo. El máster en alta calidad se entrega con la versión final.</p></div>
-  <div class="dl-r"><b>Clos Sangría · Propuesta A · 15 s · 1920 × 1080</b><span class="nota">MP4 · 12,5 MB</span><a class="lnk" id="dl" href="media/clos_A_15s.mp4" download="Clos_Sangria_A_15s_corte1.mp4">Descargar</a></div>
+  <div class="dl-r"><b>Clos Sangría · Propuesta A · 15 s · 1920 × 1080</b><span class="nota">MP4 · 14,3 MB · música referencial</span><a class="lnk" id="dl" href="media/clos_corte2_15s.mp4" download="Clos_Sangria_A_15s_corte2.mp4">Descargar</a></div>
   
-  <footer><img src="../media/logo.png" alt="Monobas Studio"><span>Corte de revisión · sin sonido · color en proceso.</span><span class="contacto"><a href="mailto:monobas@gmail.com">monobas@gmail.com</a><a href="tel:+56966089415">+56 9 6608 9415</a></span></footer>
+  <footer><img src="../media/logo.png" alt="Monobas Studio"><span>Corte de revisión · música solo referencial · color en proceso.</span><span class="contacto"><a href="mailto:monobas@gmail.com">monobas@gmail.com</a><a href="tel:+56966089415">+56 9 6608 9415</a></span></footer>
  </div>
 </section>
 
@@ -157,9 +157,9 @@ footer img{height:22px;width:auto}
 {
 const $=id=>document.getElementById(id);
 const vid=$('vid'),FPS=30,DUR=15;
-const TOMAS=[['A1','Rosé de frente',0,2.4,'s1'],['A2','Rosé desde arriba',2.4,4.71,'s2'],['A3','Sangría de frente',4.71,7.0,'s3'],['A4','Sangría contrapicado',7.0,9.2,'s4'],['Cierre','Las cajas llegan al KV',9.2,12,'s5'],['Textos','KV y advertencia',12,15,'s6']];
+const TOMAS=[['A1','Rosé de frente',0,2.35,'c2_1'],['A2','Rosé desde arriba',2.35,4.3,'c2_2'],['A3','Sangría de frente',4.3,6.67,'c2_3'],['A4','Sangría contrapicado',6.67,8.4,'c2_4'],['Cierre','Las cajas llegan al KV',8.4,10,'c2_5'],['Textos','KV y advertencia',10,15,'c2_6']];
 const LSN='closRev15.notas',LSNOM='closRev15.nombre';
-const HOJA='https://script.google.com/macros/s/AKfycbzDfdkratzFi-ypQlYZlrmuERPGxTDaK6kJ1TLPxj-5r90ws6crFUD5SHfaxir7rRHd/exec',PF='corte1';
+const HOJA='https://script.google.com/macros/s/AKfycbzDfdkratzFi-ypQlYZlrmuERPGxTDaK6kJ1TLPxj-5r90ws6crFUD5SHfaxir7rRHd/exec',PF='corte2';
 const ERRH='No se pudieron cargar los comentarios. Recargue la página.';
 let todas=[],propias=[],tipo='nota',tForm=0;
 try{propias=JSON.parse(localStorage.getItem(LSN)||'[]')}catch(e){propias=[]}
@@ -275,7 +275,7 @@ $('form').addEventListener('submit',async e=>{
  if(!texto&&tipo==='aprobacion')texto='Aprobado.';
  if(!texto){estN('Escriba el comentario antes de guardar.');$('txt').focus();return}
  try{localStorage.setItem(LSNOM,nombre)}catch(er){}
- const n={t:Math.round(tForm*1000)/1000,cuadro:Math.min(Math.floor(tForm*FPS),DUR*FPS-1)+1,pf:PF,prop:'corte',formato:toma(tForm)[0],video:true,texto:texto.slice(0,3000),nombre,tipo,fecha:Date.now(),version:'corte-1'};
+ const n={t:Math.round(tForm*1000)/1000,cuadro:Math.min(Math.floor(tForm*FPS),DUR*FPS-1)+1,pf:PF,prop:'corte',formato:toma(tForm)[0],video:true,texto:texto.slice(0,3000),nombre,tipo,fecha:Date.now(),version:'corte-2'};
  $('guardar').disabled=true;estN('Guardando…');
  const ok=await enviarNota(n);
  $('txt').value='';tipo='nota';dibujar();tick();

@@ -131,9 +131,26 @@ footer img{height:22px;width:auto}
 @media(max-width:700px){.e-f{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){:root{--alto:min(70vh,620px)}.stage{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}.tira{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.intro,.split{grid-template-columns:minmax(0,1fr)}.seg{font-size:0}.dl-r{grid-template-columns:minmax(0,1fr) auto}.dl-r .nota{grid-column:1}}
+.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:57px;height:1px;background:var(--line)}
+.tl li{position:relative;padding-right:18px}
+.tl .n{font-size:44px;font-weight:200;line-height:1;color:var(--soft);display:block;height:46px}
+.tl .dot{display:block;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--soft);margin:6px 0 18px;position:relative}
+.tl b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+.tl span.t{font-size:15px;color:var(--soft);display:block}
+.tl .now .n,.tl .now b{color:var(--red)}
+.tl .now .dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(227,27,64,.15)}
+.tl a{color:inherit;text-decoration:none;display:block}
+.tl a:hover b{color:var(--red)}
+.tl a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.tl .ok .dot{background:var(--ink);border-color:var(--ink)}
+.tl .ok .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:500}
+.tl .now .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:500}
+@media(max-width:900px){.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.tl::before{display:none}}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr);border-left:1px solid var(--line);margin-left:5px;padding-left:24px;row-gap:28px}.tl .n{font-size:32px;height:auto}.tl .dot{position:absolute;left:-30px;top:10px;margin:0}}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="bar"><img src="../media/logo.png" alt="Monobas Studio"><a class="lab" href="../corte/">Ver el segundo corte</a></div>
 
 <header class="band">
@@ -190,6 +207,21 @@ footer img{height:22px;width:auto}
  <div class="wrap">
   <div class="e-top"><div><span class="lab">Vista del estudio</span><h2>Comentarios por toma</h2></div><span class="nota" id="eCuenta" aria-live="polite"></span></div>
   <div id="eLista"></div>
+ </div>
+</section>
+
+<section class="band" id="proceso">
+ <div class="wrap">
+  <div class="split"><div><span class="lab">Proceso</span><h2>Dónde estamos</h2></div>
+  <p>Estamos en el paso 05: la postproducción, con el comercial en horizontal y vertical. Toquen cualquier paso para ver esa etapa.</p></div>
+  <ol class="tl">
+   <li class="ok"><a href="../"><span class="n">01</span><i class="dot"></i><b>Escogen</b><span class="t">Una de las tres propuestas.</span><span class="who hecho">Listo</span></a></li>
+   <li class="ok"><a href="../corte/1/"><span class="n">02</span><i class="dot"></i><b>Comentan</b><span class="t">Tiempos, encuadres y lo que quieran ajustar.</span><span class="who hecho">Listo</span></a></li>
+   <li class="ok"><a href="../corte/"><span class="n">03</span><i class="dot"></i><b>Video con IA</b><span class="t">Generamos el video con la maqueta como guía.</span><span class="who hecho">Listo</span></a></li>
+   <li class="ok"><a href="../corte/"><span class="n">04</span><i class="dot"></i><b>Animación de textos</b><span class="t">“¡A luca y listo!”, precio, “Nuevo” y Minsal.</span><span class="who hecho">Listo</span></a></li>
+   <li class="now"><a href="#top"><span class="n">05</span><i class="dot"></i><b>Postproducción</b><span class="t">Color, ritmo y sonido, en horizontal y vertical.</span><span class="who">Ahora</span></a></li>
+   <li><span class="n">06</span><i class="dot"></i><b>Versiones</b><span class="t">Horizontal 16:9 y vertical 9:16 para entrega.</span></li>
+  </ol>
  </div>
 </section>
 

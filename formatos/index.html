@@ -197,7 +197,6 @@ footer img{height:22px;width:auto}
     <p class="nota" id="estadoN" aria-live="polite"></p>
     <textarea id="copiaTxt" class="copia" rows="6" readonly hidden aria-label="Comentarios para copiar"></textarea>
     <ol class="notas" id="notas"></ol>
-    <div class="antes" id="antes" hidden><div class="ph-h" style="margin-top:22px"><label class="e-ok" style="min-height:36px;font-size:14px"><input type="checkbox" id="verAnt" checked> Comentarios del primer corte</label><span class="nota" id="antN"></span></div><p class="nota" style="margin:2px 0 0">En el mismo momento de cada toma, para comparar antes y ahora.</p><ol class="notas" id="antL"></ol></div>
     <p class="nota vacio" id="vacio">Todavía no hay comentarios. Elijan un momento en la barra y escriban.</p>
     <div class="pie">
      <button class="elige" id="aprobar">Aprobar este formato</button>
@@ -466,7 +465,6 @@ function ponFmt(f,t,seguir){
 // el reproductor reserva siempre el alto del vertical: al cambiar de formato nada se corre
 const fijaAlto=()=>{const alto=Math.round(innerWidth<=900?Math.min(innerHeight*.70,620):Math.min(innerHeight*.72,680));document.documentElement.style.setProperty('--alto',alto+'px');const r=document.querySelector('.bajo');document.querySelector('.izq').style.minHeight=Math.ceil(alto+r.getBoundingClientRect().height+parseFloat(getComputedStyle(r).marginTop||0)+1)+'px'};
 fijaAlto();addEventListener('resize',fijaAlto);
-$('verAnt').onchange=()=>{cierraB();dibujar()};
 $('fH').onclick=()=>ponFmt('h');$('fV').onclick=()=>ponFmt('v');
 if(location.hash==='#vertical')ponFmt('v',0,false);
 window.addEventListener('hashchange',()=>ponFmt(location.hash==='#vertical'?'v':'h'));

@@ -149,6 +149,9 @@ footer img{height:22px;width:auto}
 .tl .ok .dot{background:var(--ink);border-color:var(--ink)}
 .tl .ok .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500}
 .tl .now .who{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:500}
+.tl .aqui b{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
+.tl .aqui .dot{box-shadow:0 0 0 5px rgba(227,27,64,.18)}
+.tl .aqui .who{color:var(--red)}
 @media(max-width:900px){.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.tl::before{display:none}}
 @media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr);border-left:1px solid var(--line);margin-left:5px;padding-left:24px;row-gap:28px}.tl .n{font-size:32px;height:auto}.tl .dot{position:absolute;left:-30px;top:10px;margin:0}}
 </style>
@@ -223,7 +226,7 @@ footer img{height:22px;width:auto}
    <li><span class="n">02</span><i class="dot"></i><b>Comentan</b><span class="t">Tiempos, encuadres y lo que quieran ajustar.</span></li>
    <li class="ok"><a href="../corte/"><span class="n">03</span><i class="dot"></i><b>Video con IA</b><span class="t">Generamos el video con la maqueta como guía.</span><span class="who">Ver videos anteriores →</span></a></li>
    <li><span class="n">04</span><i class="dot"></i><b>Animación de textos</b><span class="t">“¡A luca y listo!”, precio, “Nuevo” y Minsal.</span></li>
-   <li class="now"><a href="#top"><span class="n">05</span><i class="dot"></i><b>Postproducción</b><span class="t">Color, ritmo y sonido, en horizontal y vertical.</span><span class="who">Ahora →</span></a></li>
+   <li class="now aqui" aria-current="page"><a href="#top"><span class="n">05</span><i class="dot"></i><b>Postproducción</b><span class="t">Color, ritmo y sonido, en horizontal y vertical.</span><span class="who">Ahora · están aquí</span></a></li>
    <li><span class="n">06</span><i class="dot"></i><b>Versiones</b><span class="t">Horizontal 16:9 y vertical 9:16 para entrega.</span></li>
   </ol>
  </div>

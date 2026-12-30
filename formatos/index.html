@@ -30,6 +30,7 @@ p{margin:.5em 0;max-width:62ch}
 .izq{min-height:calc(var(--alto) + 108px)}
 .stage.v .screen{aspect-ratio:9/16;height:var(--alto);width:auto;margin:0 auto}
 .sel{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 32px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
+.aviso{border-left:3px solid var(--red);background:#fff;padding:14px 20px 16px;margin-bottom:clamp(20px,2.4vw,32px)}.aviso .lab{color:var(--red)}.aviso p{margin:2px 0 0;font-size:18px;line-height:1.5}.aviso b{font-weight:500}
 .fmt{display:flex;gap:28px;flex-wrap:wrap}
 .fmt .lnk{font-size:17px;border-bottom-width:2px;margin-bottom:-1px;padding:12px 0}
 .fmt .lnk[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
@@ -157,18 +158,19 @@ footer img{height:22px;width:auto}
 </style>
 </head>
 <body id="top">
-<div class="bar"><img src="../media/logo.png" alt="Monobas Studio"><a class="lab" href="../corte/">Ver el segundo corte</a></div>
+<div class="bar"><img src="../media/logo.png" alt="Monobas Studio"><a class="lab" href="1/">Ver la versión anterior</a></div>
 
 <header class="band">
  <div class="wrap">
   <div class="intro">
    <div><span class="lab">Clos de Pirque · Sangría · Propuesta A</span><h1>Horizontal y vertical</h1><div class="rule"></div></div>
-   <p>El comercial de 15 segundos en sus dos formatos. Elijan arriba cuál ver; el video sigue en el mismo momento al cambiar. <b style="font-weight:500;color:var(--ink)">La música es solo referencial.</b> Pausen en cualquier momento y dejen su comentario.</p>
+   <p>Versión nueva del comercial de 15 segundos, con los ajustes que nos pidieron. Elijan abajo el formato; el video sigue en el mismo momento al cambiar. Pausen en cualquier momento y dejen su comentario.</p>
   </div>
+  <div class="aviso" role="note"><span class="lab">Sobre la música</span><p><b>La música actual es una premezcla: la calidad del sonido no es la final.</b> Quedamos atentos a sus comentarios sobre la música, para hacer cambios si son necesarios.</p></div>
   <div class="sel"><span class="lab" id="fmtLab">Formato</span><div class="fmt" role="group" aria-label="Formato"><button class="lnk" id="fH" aria-pressed="true">Horizontal 16:9</button><button class="lnk" id="fV" aria-pressed="false">Vertical 9:16</button></div></div>
   <div class="stage" id="stage">
    <div class="izq">
-    <div class="screen" id="screen"><video id="vid" src="../corte/media/clos_corte2_15s.mp4?v=2" poster="../corte/media/c2_poster.jpg?v=2" playsinline preload="auto"></video>
+    <div class="screen" id="screen"><video id="vid" src="media/clos_horizontal_v2_15s.mp4?v=1" poster="media/poster_h2.jpg?v=1" playsinline preload="auto"></video>
      <div class="burbuja" id="burbuja" role="status" hidden></div>
      <div class="ov" id="ov">
       <div class="track" id="track" title="Clic para ir a ese momento"><div class="linea"></div><div class="lleno" id="lleno"></div><div id="marcas"></div><div class="ph" id="ph"></div></div>
@@ -235,9 +237,9 @@ footer img{height:22px;width:auto}
  <div class="wrap">
   <div class="split"><div><span class="lab">Material</span><h2>Descargar los videos</h2></div>
   <p>Versiones livianas para revisar en cualquier equipo. Los másteres en alta calidad se entregan con la versión final.</p></div>
-  <div class="dl-r"><b>Clos Sangría · horizontal · 15 s · 1920 × 1080</b><span class="nota">MP4 · 14,2 MB · música referencial</span><a class="lnk" href="../corte/media/clos_corte2_15s.mp4?v=2" download="Clos_Sangria_15s_horizontal.mp4">Descargar</a></div>
-  <div class="dl-r" style="margin-top:0;border-top:0"><b>Clos Sangría · vertical · 15 s · 1080 × 1920</b><span class="nota">MP4 · 11,5 MB · música referencial</span><a class="lnk" href="media/clos_vertical_15s.mp4?v=1" download="Clos_Sangria_15s_vertical.mp4">Descargar</a></div>
-  <footer><img src="../media/logo.png" alt="Monobas Studio"><span>Corte de revisión · música solo referencial · color en proceso.</span><span class="contacto"><a href="mailto:monobas@gmail.com">monobas@gmail.com</a><a href="tel:+56966089415">+56 9 6608 9415</a></span></footer>
+  <div class="dl-r"><b>Clos Sangría · horizontal · 15 s · 1920 × 1080</b><span class="nota">MP4 · 17,2 MB · música en premezcla</span><a class="lnk" href="media/clos_horizontal_v2_15s.mp4?v=1" download="Clos_Sangria_15s_horizontal_v2_premezcla.mp4">Descargar</a></div>
+  <div class="dl-r" style="margin-top:0;border-top:0"><b>Clos Sangría · vertical · 15 s · 1080 × 1920</b><span class="nota">MP4 · 15,0 MB · música en premezcla</span><a class="lnk" href="media/clos_vertical_v2_15s.mp4?v=1" download="Clos_Sangria_15s_vertical_v2_premezcla.mp4">Descargar</a></div>
+  <footer><img src="../media/logo.png" alt="Monobas Studio"><span>Corte de revisión · música en premezcla, sonido no final · color en proceso.</span><span class="contacto"><a href="mailto:monobas@gmail.com">monobas@gmail.com</a><a href="tel:+56966089415">+56 9 6608 9415</a></span></footer>
  </div>
 </section>
 
@@ -245,10 +247,10 @@ footer img{height:22px;width:auto}
 {
 const $=id=>document.getElementById(id);
 const vid=$('vid'),DUR=15;let FPS=30,FMT='h';
-const SRC={h:['../corte/media/clos_corte2_15s.mp4?v=2','../corte/media/c2_poster.jpg?v=2',30,'../corte/media/c2_','Horizontal'],v:['media/clos_vertical_15s.mp4?v=1','media/poster_v.jpg?v=1',25,'media/fv_','Vertical']};
+const SRC={h:['media/clos_horizontal_v2_15s.mp4?v=1','media/poster_h2.jpg?v=1',30,'media/h2_','Horizontal'],v:['media/clos_vertical_v2_15s.mp4?v=1','media/poster_v2.jpg?v=1',25,'media/v2_','Vertical']};
 const TOMAS=[['A1','Rosé de frente',0,2.35,'c2_1'],['A2','Rosé desde arriba',2.35,4.3,'c2_2'],['A3','Sangría de frente',4.3,6.67,'c2_3'],['A4','Sangría contrapicado',6.67,8.4,'c2_4'],['Cierre','Las cajas llegan al KV',8.4,10,'c2_5'],['Textos','KV y advertencia',10,15,'c2_6']];
-const LSN='closFormatos.notas',LSNOM='closRev15.nombre';
-const HOJA='https://script.google.com/macros/s/AKfycbzDfdkratzFi-ypQlYZlrmuERPGxTDaK6kJ1TLPxj-5r90ws6crFUD5SHfaxir7rRHd/exec',PF0='f3-';let PF=PF0+'h';const esF=n=>String(n.pf||'').startsWith(PF0),fmtDe=n=>String(n.pf).slice(PF0.length)==='v'?'v':'h';
+const LSN='closFormatos2.notas',LSNOM='closRev15.nombre';
+const HOJA='https://script.google.com/macros/s/AKfycbzDfdkratzFi-ypQlYZlrmuERPGxTDaK6kJ1TLPxj-5r90ws6crFUD5SHfaxir7rRHd/exec',PF0='f4-';let PF=PF0+'h';const esF=n=>String(n.pf||'').startsWith(PF0),fmtDe=n=>String(n.pf).slice(PF0.length)==='v'?'v':'h';
 const ERRH='No se pudieron cargar los comentarios. Recargue la página.';
 let todas=[],propias=[],tipo='nota',tForm=0;
 try{propias=JSON.parse(localStorage.getItem(LSN)||'[]')}catch(e){propias=[]}
@@ -367,7 +369,7 @@ $('form').addEventListener('submit',async e=>{
  if(!texto&&tipo==='aprobacion')texto='Aprobado.';
  if(!texto){estN('Escriba el comentario antes de guardar.');$('txt').focus();return}
  try{localStorage.setItem(LSNOM,nombre)}catch(er){}
- const n={t:Math.round(tForm*1000)/1000,cuadro:Math.min(Math.floor(tForm*FPS),DUR*FPS-1)+1,pf:PF,prop:'formatos',formato:toma(tForm)[0],video:true,texto:texto.slice(0,3000),nombre,tipo,fecha:Date.now(),version:'formatos-1'};
+ const n={t:Math.round(tForm*1000)/1000,cuadro:Math.min(Math.floor(tForm*FPS),DUR*FPS-1)+1,pf:PF,prop:'formatos',formato:toma(tForm)[0],video:true,texto:texto.slice(0,3000),nombre,tipo,fecha:Date.now(),version:'formatos-2'};
  $('guardar').disabled=true;estN('Guardando…');
  const ok=await enviarNota(n);
  $('txt').value='';tipo='nota';dibujar();tick();
